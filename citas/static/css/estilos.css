@@ -1,0 +1,458 @@
+/* GENERAL */
+
+body {
+    background: linear-gradient(to bottom, #f8fbff, #eef3f9);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: linear-gradient(90deg, #0d6efd, #3a86ff);
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.navbar-brand strong {
+    font-size: 20px;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-link i {
+    margin-right: 5px;
+}
+
+.nav-link:hover {
+    color: #ffd43b !important;
+    transform: translateY(-2px);
+}
+
+/* CARDS */
+
+.card {
+    border-radius: 22px;
+    border: none;
+
+    background: white;
+
+    transition: all 0.3s ease;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.06);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,0.12);
+}
+
+
+/* BOTONES */
+
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.03);
+}
+
+/* FORMULARIOS */
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 8px rgba(13,110,253,0.3);
+    border-color: #0d6efd;
+}
+
+/* BADGES */
+
+.badge {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* TITULOS */
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-weight: 700;
+}
+
+/* DASHBOARD */
+
+.dashboard-card {
+    border-radius: 20px;
+    border: none;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.icon-box {
+    width: 90px;
+    height: 90px;
+
+    border-radius: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 40px;
+}
+
+.icon-circle {
+    width: 85px;
+    height: 85px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 35px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.08);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-8px);
+}
+
+/* TABLA */
+
+.table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.table thead th {
+    border: none;
+    font-size: 14px;
+    color: #6c757d;
+}
+
+.table tbody tr {
+    background: white;
+
+    box-shadow:
+    0 3px 10px rgba(0,0,0,0.03);
+
+    border-radius: 12px;
+}
+
+.table td {
+    vertical-align: middle;
+    border-top: none;
+}
+
+/* NAVBAR MODERNO */
+
+.custom-navbar {
+    background: linear-gradient(90deg, #0d6efd, #3b82f6);
+    padding-top: 12px;
+    padding-bottom: 12px;
+
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.brand-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+}
+
+.custom-link {
+    color: rgba(255,255,255,0.85) !important;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 16px !important;
+
+    border-radius: 12px;
+
+    transition: all 0.3s ease;
+
+    font-weight: 500;
+}
+
+.custom-link:hover {
+    background-color: rgba(255,255,255,0.12);
+
+    color: white !important;
+
+    transform: translateY(-2px);
+}
+
+.custom-link i {
+    font-size: 18px;
+}
+
+.active-link {
+    background-color: rgba(255,255,255,0.18);
+
+    color: white !important;
+
+    font-weight: 600;
+}
+
+.logout-btn {
+    background-color: #ef4444;
+    color: white;
+
+    border: none;
+
+    padding: 10px 18px;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #dc2626;
+
+    transform: translateY(-2px);
+}
+
+.btn-sm {
+    border-radius: 8px;
+    padding: 5px 10px;
+}
+
+.input-group {
+    border-radius: 14px;
+    overflow: hidden;
+
+    background: white;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,0.05);
+}
+
+.page-icon {
+    font-size: 42px;
+}
+
+.confirm-icon {
+    font-size: 48px;
+}
+
+.login-page {
+    background: linear-gradient(135deg, #eef6ff, #f8fbff);
+}
+
+.login-card {
+    max-width: 390px;
+    width: 100%;
+}
+
+.login-card input {
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+}
+
+@media (max-width: 576px) {
+    .brand-title {
+        font-size: 20px;
+    }
+
+    .page-icon {
+        font-size: 34px;
+    }
+
+    .table {
+        min-width: 720px;
+    }
+}
+
+.calendario-table {
+    table-layout: fixed;
+    min-width: 900px;
+}
+
+.calendario-table th {
+    text-align: center;
+}
+
+.calendario-dia {
+    height: 150px;
+    vertical-align: top;
+    background: #ffffff;
+}
+
+.calendario-cita {
+    background: #eaf2ff;
+    color: #0d6efd;
+    border-left: 4px solid #0d6efd;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 13px;
+}
+
+.calendario-cita:hover {
+    background: #dbeafe;
+}
+
+.calendario-programada {
+    background: #eaf2ff;
+    color: #0d6efd;
+    border-left: 4px solid #0d6efd;
+}
+
+.calendario-atendida {
+    background: #e9f8ef;
+    color: #198754;
+    border-left: 4px solid #198754;
+}
+
+.calendario-cancelada {
+    background: #fdecec;
+    color: #dc3545;
+    border-left: 4px solid #dc3545;
+}
+
+.stat-card {
+    border-radius: 16px;
+    border-left: 5px solid transparent;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-primary {
+    border-left-color: #0d6efd;
+}
+
+.stat-success {
+    border-left-color: #198754;
+}
+
+.stat-info {
+    border-left-color: #0dcaf0;
+}
+
+.stat-warning {
+    border-left-color: #ffc107;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: #0d6efd;
+    font-size: 22px;
+}
+
+.status-pill {
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+}
+
+.status-pill strong {
+    font-size: 24px;
+}
+
+.today-appointment {
+    background: #f8fafc;
+    border-left: 4px solid #0d6efd;
+    border-radius: 10px;
+    padding: 12px;
+    color: #212529;
+}
+
+.today-appointment:hover {
+    background: #eef6ff;
+    transform: translateX(2px);
+}
+
+.calendario-hoy {
+    background: #fff8e1;
+    box-shadow: inset 0 0 0 2px #ffc107;
+}
+
+.calendario-hoy .calendario-numero-dia {
+    background: #ffc107;
+    color: #212529;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-page {
+    background: linear-gradient(135deg, #eef6ff, #f8fbff);
+}
+
+.login-shell {
+    width: 100%;
+    max-width: 430px;
+}
+
+.login-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0d6efd;
+}
+
+.login-card {
+    border-radius: 18px;
+}
+
+.login-card .input-group {
+    box-shadow: none;
+    border: 1px solid #dee2e6;
+}
+
+.login-card .input-group-text {
+    border: none;
+    color: #0d6efd;
+}
+
+.login-card input {
+    border: none;
+    padding: 11px;
+}
+
+.login-card input:focus {
+    box-shadow: none;
+}

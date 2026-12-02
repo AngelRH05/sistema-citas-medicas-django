@@ -1,0 +1,216 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h1 class="fw-bold mb-1">Panel principal</h1>
+        <p class="text-muted mb-0">Resumen operativo del sistema de citas</p>
+    </div>
+
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="{% url 'crear' %}" class="btn btn-primary">
+            <i class="bi bi-calendar-plus-fill"></i>
+            Nueva cita
+        </a>
+
+        <a href="{% url 'calendario_citas' %}" class="btn btn-outline-primary">
+            <i class="bi bi-calendar3"></i>
+            Calendario
+        </a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="card stat-card stat-primary border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted mb-1">Citas totales</p>
+                        <h2 class="fw-bold mb-0">{{ total_citas }}</h2>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="bi bi-calendar-check-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card stat-card stat-success border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted mb-1">Pacientes</p>
+                        <h2 class="fw-bold mb-0">{{ total_pacientes }}</h2>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card stat-card stat-info border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted mb-1">Doctores</p>
+                        <h2 class="fw-bold mb-0">{{ total_doctores }}</h2>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="bi bi-person-badge-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card stat-card stat-warning border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted mb-1">Citas hoy</p>
+                        <h2 class="fw-bold mb-0">{{ citas_hoy }}</h2>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="bi bi-clock-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-3 col-md-6">
+        <div class="status-pill bg-primary-subtle text-primary">
+            <span>Programadas</span>
+            <strong>{{ citas_programadas }}</strong>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="status-pill bg-success-subtle text-success">
+            <span>Atendidas</span>
+            <strong>{{ citas_atendidas }}</strong>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="status-pill bg-danger-subtle text-danger">
+            <span>Canceladas</span>
+            <strong>{{ citas_canceladas }}</strong>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="status-pill bg-secondary-subtle text-secondary">
+            <span>Total pacientes</span>
+            <strong>{{ total_pacientes }}</strong>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <h4 class="fw-bold mb-0">Proximas citas</h4>
+
+                    <a href="{% url 'lista' %}" class="btn btn-outline-primary btn-sm">
+                        Ver todas
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Paciente</th>
+                                <th>Doctor</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for cita in proximas_citas %}
+                                <tr>
+                                    <td>{{ cita.paciente.nombre }}</td>
+                                    <td>{{ cita.doctor.nombre }}</td>
+                                    <td>{{ cita.fecha|date:"d/m/Y" }}</td>
+                                    <td>{{ cita.hora|time:"H:i" }}</td>
+                                    <td>
+                                        <span class="badge
+                                            {% if cita.estado == 'Programada' %}bg-primary
+                                            {% elif cita.estado == 'Atendida' %}bg-success
+                                            {% else %}bg-danger
+                                            {% endif %}">
+                                            {{ cita.estado }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">
+                                        No hay citas proximas
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <h4 class="fw-bold mb-0">Citas de hoy</h4>
+
+                    <span class="badge bg-primary-subtle text-primary">
+                        {{ citas_hoy }}
+                    </span>
+                </div>
+
+                {% for cita in citas_de_hoy %}
+                    <a href="{% url 'detalle_cita' cita.id %}"
+                       class="today-appointment d-block text-decoration-none mb-3">
+                        <div class="d-flex justify-content-between align-items-center gap-2">
+                            <strong>{{ cita.hora|time:"H:i" }}</strong>
+                            <span class="badge
+                                {% if cita.estado == 'Programada' %}bg-primary
+                                {% elif cita.estado == 'Atendida' %}bg-success
+                                {% else %}bg-danger
+                                {% endif %}">
+                                {{ cita.estado }}
+                            </span>
+                        </div>
+
+                        <div class="mt-1">
+                            <strong>{{ cita.paciente.nombre }}</strong>
+                        </div>
+
+                        <small class="text-muted">
+                            {{ cita.doctor.nombre }}
+                        </small>
+                    </a>
+                {% empty %}
+                    <div class="text-center text-muted py-4">
+                        No hay citas para hoy
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

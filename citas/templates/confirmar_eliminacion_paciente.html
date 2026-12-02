@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 p-4 text-center">
+            <i class="bi bi-trash3-fill text-danger confirm-icon mb-3"></i>
+
+            <h3 class="text-danger mb-3">Eliminar paciente</h3>
+
+            <p class="mb-4">
+                Estas seguro de que deseas eliminar este paciente?
+            </p>
+
+            <div class="alert alert-warning">
+                {{ paciente.nombre }} - DNI: {{ paciente.dni }}
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger w-100 mb-2">
+                    Si, eliminar
+                </button>
+            </form>
+
+            <a href="{% url 'lista_pacientes' %}" class="btn btn-secondary w-100">
+                Cancelar
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

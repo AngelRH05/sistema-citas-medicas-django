@@ -1,42 +1,109 @@
-<!doctype html>
+{% load static %}
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Gestión de citas médicas{% endblock %}</title>
-  <style>
-    :root { color-scheme: light; --ink: #1b2d43; --muted: #64748b; --line: #dce4ed; --blue: #17496e; --bg: #f3f6fa; }
-    * { box-sizing: border-box; }
-    body { font: 16px/1.6 system-ui, sans-serif; color: var(--ink); background: var(--bg); margin: 0; }
-    header { background: #102a43; color: white; padding: 14px max(24px, calc((100% - 1000px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    header a { color: white; text-decoration: none; font-weight: 700; }
-    header form { margin: 0; }
-    main { max-width: 1000px; margin: 36px auto; padding: 32px; background: white; border-radius: 12px; box-shadow: 0 12px 35px #17324d0b; }
-    h1 { margin-top: 0; line-height: 1.2; } a { color: #1764a0; }
-    table { width: 100%; border-collapse: collapse; margin-top: 24px; min-width: 720px; }
-    th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--line); } th { background: #edf3fa; }
-    button, .button { display: inline-block; background: var(--blue); color: white; padding: 10px 18px; border: 0; border-radius: 6px; cursor: pointer; text-decoration: none; font: inherit; }
-    button:hover, .button:hover { background: #0e395e; }
-    input, select { font: inherit; padding: 8px; border: 1px solid #aab9c8; border-radius: 4px; max-width: 100%; }
-    label { display: block; font-weight: 600; } .errorlist { color: #a51d30; } .table-wrap { overflow-x: auto; }
-    .filter-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 22px; padding: 18px; background: #f7f9fc; border: 1px solid var(--line); border-radius: 8px; }
-    .filter-form p { margin: 0; display: grid; gap: 4px; } .filter-form label { font-size: 13px; }
-    .filter-form .clear { padding: 9px 0; } .logout-button { background: transparent; border: 1px solid #98aabd; padding: 6px 11px; font-size: 14px; }
-    .form-errors { color: #a51d30; } .auth-box { max-width: 430px; margin: 8vh auto; }
-    footer { color: var(--muted); margin-top: 32px; font-size: 13px; } .actions { white-space: nowrap; }
-    @media(max-width: 650px) { main { margin: 16px; padding: 20px; } header { padding: 12px 18px; } .filter-form { align-items: stretch; flex-direction: column; } .filter-form p, .filter-form input, .filter-form select { width: 100%; } }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Citas Medicas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
 </head>
 <body>
-<header>
-  <a href="{% url 'lista' %}">Citas médicas</a>
-  {% if user.is_authenticated %}
-    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout-button" type="submit">Cerrar sesión · {{ user.username }}</button></form>
-  {% endif %}
-</header>
-<main>
-  {% block content %}{% endblock %}
-  <footer>Proyecto académico · Angel Gabriel Reyes Huayta</footer>
+<nav class="navbar navbar-expand-lg custom-navbar">
+
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'dashboard' %}">
+            <img src="{% static 'img/logo.svg' %}" width="50" height="50" class="me-2 rounded-circle shadow-sm" alt="Clinica Salud+">
+            <div>
+                <span class="brand-title">Clinica Salud+</span>
+                <small class="d-block text-light opacity-75">Sistema Medico</small>
+            </div>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <li class="nav-item">
+                    <a class="nav-link custom-link {% if request.resolver_match.url_name == 'dashboard' %}active-link{% endif %}" href="{% url 'dashboard' %}">
+                        <i class="bi bi-house-door-fill"></i>
+                        <span>Inicio</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link custom-link {% if request.resolver_match.url_name == 'crear' %}active-link{% endif %}" href="{% url 'crear' %}">
+                        <i class="bi bi-calendar-plus-fill"></i>
+                        <span>Nueva Cita</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link custom-link {% if request.resolver_match.url_name == 'lista' %}active-link{% endif %}" href="{% url 'lista' %}">
+                        <i class="bi bi-journal-medical"></i>
+                        <span>Citas</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link custom-link {% if request.resolver_match.url_name == 'calendario_citas' %}active-link{% endif %}"
+                       href="{% url 'calendario_citas' %}">
+                        <i class="bi bi-calendar3"></i>
+                        <span>Calendario</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                <a class="nav-link custom-link {% if request.resolver_match.url_name == 'lista_pacientes' %}active-link{% endif %}"
+                    href="{% url 'lista_pacientes' %}">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Pacientes</span>
+                </a>
+                </li>
+
+                 <li class="nav-item">
+                <a class="nav-link custom-link {% if request.resolver_match.url_name == 'lista_doctores' %}active-link{% endif %}"
+                    href="{% url 'lista_doctores' %}">
+                    <i class="bi bi-person-badge-fill"></i>
+                    <span>Doctores</span>
+                </a>
+                </li>
+
+                <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                    <form action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn logout-btn">
+                            <i class="bi bi-box-arrow-right"></i>
+                            Salir
+                        </button>
+                    </form>
+                </li>
+
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-3">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags|default:'success' }}{% endif %} alert-dismissible fade show"
+            role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<main class="container mt-4">
+    {% block content %}
+    {% endblock %}
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

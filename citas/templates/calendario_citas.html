@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load calendario_tags %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Calendario de citas</h2>
+        <p class="text-muted mb-0">Vista mensual de citas programadas</p>
+    </div>
+
+    <a href="{% url 'crear' %}" class="btn btn-primary">
+        <i class="bi bi-calendar-plus-fill"></i>
+        Nueva cita
+    </a>
+</div>
+
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a href="{% url 'calendario_citas' %}?anio={{ anio_anterior }}&mes={{ mes_anterior }}"
+       class="btn btn-outline-primary">
+        <i class="bi bi-chevron-left"></i>
+        Anterior
+    </a>
+
+    <h4 class="fw-bold mb-0">
+        Mes {{ mes }} / {{ anio }}
+    </h4>
+
+    <a href="{% url 'calendario_citas' %}?anio={{ anio_siguiente }}&mes={{ mes_siguiente }}"
+       class="btn btn-outline-primary">
+        Siguiente
+        <i class="bi bi-chevron-right"></i>
+    </a>
+</div>
+
+<div class="d-flex gap-3 flex-wrap mb-3">
+    <span class="badge bg-primary">Programada</span>
+    <span class="badge bg-success">Atendida</span>
+    <span class="badge bg-danger">Cancelada</span>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered calendario-table align-middle">
+                <thead class="table-light text-center">
+                    <tr>
+                        <th>Lunes</th>
+                        <th>Martes</th>
+                        <th>Miercoles</th>
+                        <th>Jueves</th>
+                        <th>Viernes</th>
+                        <th>Sabado</th>
+                        <th>Domingo</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for semana in semanas %}
+                        <tr>
+                            {% for dia in semana %}
+                                <td class="calendario-dia {% if dia == hoy.day and mes == hoy.month and anio == hoy.year %}calendario-hoy{% endif %}">
+                                    {% if dia != 0 %}
+                                        <div class="fw-bold mb-2 calendario-numero-dia">
+                                            {{ dia }}
+                                        </div>
+
+                                        {% with citas_del_dia=citas_por_dia|get_item:dia %}
+                                            {% for cita in citas_del_dia %}
+                                                <a href="{% url 'detalle_cita' cita.id %}"
+                                                   class="d-block text-decoration-none mb-2 calendario-cita
+                                                    {% if cita.estado == 'Programada' %}calendario-programada
+                                                    {% elif cita.estado == 'Atendida' %}calendario-atendida
+                                                    {% elif cita.estado == 'Cancelada' %}calendario-cancelada
+                                                    {% endif %}">
+                                                    <strong>{{ cita.hora|time:"H:i" }}</strong>
+                                                    <br>
+                                                    {{ cita.paciente.nombre }}
+                                                    <br>
+                                                    <small>{{ cita.doctor.nombre }}</small>
+                                                </a>
+                                            {% empty %}
+                                                <span class="text-muted small">Sin citas</span>
+                                            {% endfor %}
+                                        {% endwith %}
+                                    {% endif %}
+                                </td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

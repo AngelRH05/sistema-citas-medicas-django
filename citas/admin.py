@@ -1,19 +1,65 @@
 
 from django.contrib import admin
-from .forms import CitaForm
-from .models import Doctor, Cita
-
-
-@admin.register(Doctor)
-class DoctorAdmin(admin.ModelAdmin):
-    list_display = ("nombre", "especialidad", "usuario")
-    search_fields = ("nombre", "especialidad", "usuario__username")
+from .models import Doctor, Cita, Paciente, HistorialClinico
 
 
 @admin.register(Cita)
 class CitaAdmin(admin.ModelAdmin):
-    form = CitaForm
-    list_display = ("paciente", "doctor", "fecha", "hora", "duracion_minutos", "estado")
-    list_filter = ("estado", "doctor", "fecha")
-    search_fields = ("paciente", "doctor__nombre")
-    date_hierarchy = "fecha"
+
+    list_display = (
+        'paciente',
+        'doctor',
+        'fecha',
+        'hora',
+        'estado'
+    )
+
+    search_fields = (
+        'paciente__nombre',
+        'paciente__dni',
+    )
+
+    list_filter = (
+        'estado',
+        'doctor',
+        'fecha'
+    )
+
+
+@admin.register(Doctor)
+class DoctorAdmin(admin.ModelAdmin):
+
+    list_display = (
+        'nombre',
+        'especialidad'
+    )
+
+    search_fields = (
+        'nombre',
+        'especialidad'
+    )
+
+
+@admin.register(Paciente)
+class PacienteAdmin(admin.ModelAdmin):
+
+    list_display = (
+        'nombre',
+        'dni',
+        'telefono',
+        'correo',
+    )
+
+    search_fields = (
+        'nombre',
+        'dni',
+    )
+
+@admin.register(HistorialClinico)
+class HistorialClinicoAdmin(admin.ModelAdmin):
+    list_display = ('cita', 'fecha_registro')
+    search_fields = (
+        'cita__paciente__nombre',
+        'diagnostico',
+        'tratamiento',
+    )

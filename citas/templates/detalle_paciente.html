@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Detalle del paciente</h2>
+        <p class="text-muted mb-0">Informacion general e historial de atenciones</p>
+    </div>
+
+    <a href="{% url 'lista_pacientes' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i>
+        Volver
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <p class="text-muted mb-1">Nombre</p>
+                <h5>{{ paciente.nombre }}</h5>
+            </div>
+
+            <div class="col-md-6">
+                <p class="text-muted mb-1">DNI</p>
+                <h5>{{ paciente.dni }}</h5>
+            </div>
+
+            <div class="col-md-6">
+                <p class="text-muted mb-1">Telefono</p>
+                <h5>{{ paciente.telefono|default:"No registrado" }}</h5>
+            </div>
+
+            <div class="col-md-6">
+                <p class="text-muted mb-1">Correo</p>
+                <h5>{{ paciente.correo|default:"No registrado" }}</h5>
+            </div>
+
+            <div class="col-md-12">
+                <p class="text-muted mb-1">Direccion</p>
+                <h5>{{ paciente.direccion|default:"No registrada" }}</h5>
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="{% url 'editar_paciente' paciente.id %}" class="btn btn-warning">
+                <i class="bi bi-pencil-fill"></i>
+                Editar paciente
+            </a>
+
+            <a href="{% url 'eliminar_paciente' paciente.id %}" class="btn btn-danger">
+                <i class="bi bi-trash-fill"></i>
+                Eliminar paciente
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+            <h4 class="fw-bold mb-0">Citas e historial clinico</h4>
+
+            <a href="{% url 'crear' %}" class="btn btn-primary btn-sm">
+                <i class="bi bi-calendar-plus-fill"></i>
+                Nueva cita
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Doctor</th>
+                        <th>Estado</th>
+                        <th>Historial</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for cita in citas %}
+                        <tr>
+                            <td>{{ cita.fecha|date:"d/m/Y" }}</td>
+                            <td>{{ cita.hora|time:"H:i" }}</td>
+                            <td>{{ cita.doctor }}</td>
+                            <td>
+                                <span class="badge
+                                    {% if cita.estado == 'Programada' %}bg-primary
+                                    {% elif cita.estado == 'Atendida' %}bg-success
+                                    {% else %}bg-danger
+                                    {% endif %}">
+                                    {{ cita.estado }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if cita.historial %}
+                                    <span class="badge bg-success">Registrado</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Pendiente</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center text-nowrap">
+                                <a href="{% url 'detalle_cita' cita.id %}" class="btn btn-info btn-sm text-white">
+                                    <i class="bi bi-eye-fill"></i>
+                                </a>
+
+                                {% if cita.historial %}
+                                    <a href="{% url 'editar_historial' cita.id %}" class="btn btn-warning btn-sm">
+                                        <i class="bi bi-file-earmark-medical-fill"></i>
+                                    </a>
+                                {% else %}
+                                    <a href="{% url 'crear_historial' cita.id %}" class="btn btn-success btn-sm">
+                                        <i class="bi bi-file-earmark-plus-fill"></i>
+                                    </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                Este paciente aun no tiene citas registradas
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

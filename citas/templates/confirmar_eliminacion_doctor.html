@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 p-4 text-center">
+            <h3 class="text-danger mb-3">Eliminar doctor</h3>
+
+            <p>Estas seguro de que deseas eliminar este doctor?</p>
+
+            <div class="alert alert-warning">
+                {{ doctor.nombre }} - {{ doctor.especialidad }}
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger w-100 mb-2">
+                    Si, eliminar
+                </button>
+            </form>
+
+            <a href="{% url 'lista_doctores' %}" class="btn btn-secondary w-100">
+                Cancelar
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

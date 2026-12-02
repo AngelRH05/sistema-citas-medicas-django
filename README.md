@@ -1,30 +1,29 @@
-# Sistema de citas médicas
+# Clínica Salud+ · Sistema de citas médicas
 
-Aplicación web académica desarrollada con **Python, Django y SQLite** para gestionar citas médicas. Proyecto de Angel Gabriel Reyes Huayta, estudiante de Ingeniería de Sistemas en la Universidad San Ignacio de Loyola.
+Proyecto académico de **Angel Gabriel Reyes Huayta**, estudiante de Ingeniería de Sistemas en la Universidad San Ignacio de Loyola. Aplicación web con Python, Django y SQLite para gestionar médicos, pacientes y citas desde una interfaz en español.
 
 ## Funcionalidades
 
-- Inicio de sesión obligatorio para el listado y las acciones de citas.
-- Acceso por rol: el personal con permiso de Django gestiona todas las citas; cada doctor vinculado a una cuenta solo ve y gestiona las suyas.
-- Registro, edición y eliminación de citas con confirmación.
-- Asociación de cada cita con un doctor y un paciente.
-- Fecha, hora de inicio y duración de 15, 30, 45 o 60 minutos.
-- Prevención de cruces de horario para el mismo doctor; las citas canceladas no bloquean horarios.
-- Filtros por fecha, doctor y estado.
-- Validación de fechas: deben ser posteriores al día actual.
-- Administración de doctores y citas desde Django Admin.
-- Datos ficticios de demostración y pruebas automatizadas.
+- Inicio de sesión para acceder al sistema.
+- Panel principal con cantidades de médicos, pacientes y citas, estados y próximas atenciones.
+- Registro, consulta, edición y eliminación de médicos y pacientes.
+- Gestión de citas con paciente, médico, fecha, hora y estado.
+- Calendario mensual de citas.
+- Búsqueda por paciente y filtros por médico, fecha y estado.
+- Historial clínico asociado a una cita: diagnóstico, tratamiento y observaciones. Al registrarlo, la cita pasa a atendida.
+- Fechas de hoy o futuras; se rechazan fechas pasadas.
+- Horario de atención de 08:00 a 18:00, en intervalos de 30 minutos.
+- Restricción de citas repetidas para el mismo médico, fecha y hora.
+- Protección contra la eliminación de médicos o pacientes que tienen citas relacionadas.
+- Administración adicional desde Django Admin.
 
 ## Tecnologías
 
-| Componente | Tecnología |
-| --- | --- |
-| Lenguaje | Python 3.12 o superior |
-| Framework | Django 6.0.4 |
-| Base de datos | SQLite |
-| Interfaz | Plantillas de Django, HTML y CSS |
+Python 3.12 o superior, Django 6.0, SQLite, plantillas Django, HTML, CSS, Bootstrap 5.3.3 y Bootstrap Icons. Bootstrap e iconos se cargan desde una CDN y requieren internet para mostrarse completos.
 
-## Ejecutar en Windows (PowerShell)
+## Ejecutar en Windows
+
+Desde PowerShell, usando una carpeta nueva:
 
 ```powershell
 git clone https://github.com/AngelRH05/sistema-citas-medicas-django.git
@@ -37,13 +36,9 @@ py -m venv .venv
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
-Abre **http://127.0.0.1:8000/accounts/login/** e inicia sesión con la cuenta que creaste. El comando `seed_demo` crea un doctor y una cita con paciente ficticio; no incluye información de personas reales.
+Abre **http://127.0.0.1:8000/** e ingresa con tu usuario. El comando `seed_demo` añade un médico, un paciente y una cita ficticios; no crea cuentas ni contraseñas. También puedes registrar tus propios datos de prueba desde las pantallas de Médicos y Pacientes antes de crear una cita. Django Admin está en **http://127.0.0.1:8000/admin/**.
 
-### Configurar acceso de un doctor
-
-Desde **http://127.0.0.1:8000/admin/**, el personal administrador puede crear usuarios y doctores. Para habilitar una cuenta de doctor, vincúlala en el campo **Usuario** del doctor. Esa cuenta solo podrá consultar y gestionar las citas de ese doctor. Las demás cuentas autenticadas no reciben acceso automáticamente.
-
-En Linux/macOS, crea el entorno con `python3 -m venv .venv` y usa `.venv/bin/python` en lugar del ejecutable de Windows.
+Si descargaste la versión anterior del repositorio, usa una carpeta nueva: cambió el esquema de migraciones. Conserva cualquier base anterior como respaldo; esta publicación no incluye una conversión entre versiones.
 
 ## Comprobaciones
 
@@ -52,26 +47,30 @@ En Linux/macOS, crea el entorno con `python3 -m venv .venv` y usa `.venv/bin/pyt
 .\.venv\Scripts\python.exe manage.py test
 ```
 
-Las pruebas cubren autenticación, permisos por doctor, filtros, cruces de horario, fechas inválidas y el flujo de creación, edición y eliminación.
+Se incluyen pruebas de fechas pasadas, reservas repetidas y datos ficticios de demostración.
 
 ## Estructura
 
 ```text
-clinica/           Configuración y rutas del proyecto
-citas/             Modelos, formularios, vistas y rutas de citas
-  migrations/      Esquema de la base de datos
-  templates/       Interfaz web
-  management/      Comando de datos de demostración
-manage.py          Herramientas de administración de Django
-requirements.txt   Dependencias
+clinica/                 Configuración y rutas generales
+citas/
+  models.py              Paciente, Doctor, Cita e HistorialClinico
+  forms.py               Formularios y validaciones
+  views.py               Operaciones, búsquedas, panel y calendario
+  templates/             Pantallas del sistema
+  static/                Diseño e imágenes de Clínica Salud+
+  migrations/            Esquema de la base de datos
+  templatetags/          Ayudas para mostrar el calendario
+manage.py                Administración de Django
+requirements.txt         Dependencias
 ```
 
-## Alcance y próximos pasos
+## Alcance
 
-Es un prototipo académico para ejecución local. Los pacientes no tienen cuentas ni acceso propio, y el nombre del paciente se registra como texto. La validación de cruces se realiza en la aplicación; un sistema con alta concurrencia necesitaría una garantía adicional en la base de datos. No uses datos médicos reales ni despliegues la aplicación sin una revisión de seguridad, privacidad y operación.
+Prototipo académico para ejecución local, no un sistema clínico listo para producción. Los usuarios autenticados acceden a las funciones del sistema; esta versión no implementa permisos distintos por médico ni cuentas de pacientes. Utiliza únicamente datos ficticios en demostraciones.
 
-La clave original de desarrollo y la base de datos local se excluyeron de esta publicación. La aplicación genera una clave temporal si no se define `DJANGO_SECRET_KEY`; esto puede invalidar sesiones al reiniciar. Para conservarlas, define una clave propia mediante esa variable de entorno. La depuración está habilitada por defecto para uso local; `DJANGO_DEBUG=0` la desactiva y `DJANGO_ALLOWED_HOSTS` permite indicar hosts separados por comas. El proyecto requiere configuración adicional antes de cualquier despliegue.
+La base de datos, las contraseñas, las claves locales y el entorno virtual quedan fuera del repositorio. Las migraciones crean una base vacía. La clave de desarrollo se genera al iniciar si no defines `DJANGO_SECRET_KEY`; puede invalidar sesiones al reiniciar. Antes de desplegar se requiere revisar seguridad, permisos, privacidad, respaldos y configuración. `DJANGO_DEBUG` y `DJANGO_ALLOWED_HOSTS` permiten ajustar la configuración mediante variables de entorno.
 
 ## Sobre esta versión
 
-Parte del proyecto académico PC01. Se organizaron las vistas, se añadieron acceso con sesión y permisos por doctor, filtros, horarios y validación de cruces, y se ampliaron la documentación y las pruebas.
+Esta publicación corresponde a la versión local de **Clínica Salud+** elegida por el autor, con médicos, pacientes, calendario e historial clínico. Sustituye en la rama principal a la copia básica publicada anteriormente; el historial de Git conserva esa versión. Se utilizó asistencia de Codex para preparar la publicación, documentar su ejecución y añadir datos ficticios de demostración.

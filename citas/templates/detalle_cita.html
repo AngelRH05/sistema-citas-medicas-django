@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Detalle de cita</h2>
+        <p class="text-muted mb-0">Informacion completa de la cita seleccionada</p>
+    </div>
+
+    <a href="{% url 'lista' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i>
+        Volver
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <p class="text-muted mb-1">Paciente</p>
+                <h5>{{ cita.paciente.nombre }}</h5>
+            </div>
+
+            <div class="col-md-6">
+                <p class="text-muted mb-1">DNI</p>
+                <h5>{{ cita.paciente.dni }}</h5>
+            </div>
+
+            <div class="col-md-6">
+                <p class="text-muted mb-1">Doctor</p>
+                <h5>{{ cita.doctor.nombre }}</h5>
+            </div>
+
+            <div class="col-md-6">
+                <p class="text-muted mb-1">Especialidad</p>
+                <h5>{{ cita.doctor.especialidad }}</h5>
+            </div>
+
+            <div class="col-md-4">
+                <p class="text-muted mb-1">Fecha</p>
+                <h5>{{ cita.fecha|date:"d/m/Y" }}</h5>
+            </div>
+
+            <div class="col-md-4">
+                <p class="text-muted mb-1">Hora</p>
+                <h5>{{ cita.hora|time:"H:i" }}</h5>
+            </div>
+
+            <div class="col-md-4">
+                <p class="text-muted mb-1">Estado</p>
+
+                <span class="badge
+                    {% if cita.estado == 'Programada' %}bg-primary
+                    {% elif cita.estado == 'Atendida' %}bg-success
+                    {% else %}bg-danger
+                    {% endif %}">
+                    {{ cita.estado }}
+                </span>
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h4 class="fw-bold mb-0">Historial clinico</h4>
+
+            {% if cita.historial %}
+                <a href="{% url 'editar_historial' cita.id %}" class="btn btn-warning btn-sm">
+                    <i class="bi bi-pencil-fill"></i>
+                    Editar historial
+                </a>
+            {% else %}
+                <a href="{% url 'crear_historial' cita.id %}" class="btn btn-success btn-sm">
+                    <i class="bi bi-plus-circle-fill"></i>
+                    Registrar historial
+                </a>
+            {% endif %}
+        </div>
+
+        {% if cita.historial %}
+            <div class="row g-3">
+                <div class="col-md-12">
+                    <p class="text-muted mb-1">Diagnostico</p>
+                    <div class="border rounded p-3 bg-light">
+                        {{ cita.historial.diagnostico }}
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <p class="text-muted mb-1">Tratamiento</p>
+                    <div class="border rounded p-3 bg-light">
+                        {{ cita.historial.tratamiento }}
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <p class="text-muted mb-1">Observaciones</p>
+                    <div class="border rounded p-3 bg-light">
+                        {{ cita.historial.observaciones|default:"Sin observaciones" }}
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-info mb-0">
+                Esta cita aun no tiene historial clinico registrado.
+            </div>
+        {% endif %}
+
+        <hr class="my-4">
+
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="{% url 'editar' cita.id %}" class="btn btn-warning">
+                <i class="bi bi-pencil-fill"></i>
+                Editar
+            </a>
+
+            <a href="{% url 'eliminar' cita.id %}" class="btn btn-danger">
+                <i class="bi bi-trash-fill"></i>
+                Eliminar
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
